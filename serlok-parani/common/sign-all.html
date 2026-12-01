@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Serlok Parani</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: #000000;
+            color: white;
+            padding: 20px 8%;
+        }
+
+        nav h2 {
+            font-size: 24px;
+        }
+
+        nav span {
+            color: #ff0000;
+        }
+
+        nav p {
+            font-size: 13px;
+            margin-top: 4px;
+            color: #ffffff;
+        }
+
+        /* KONTEN UTAMA */
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .container h1 {
+            color: #8a1e1e;
+            font-size: 28px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #8b6464;
+            font-size: 14px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        /* PILIHAN JENIS AKUN */
+        .account-label {
+            display: block;
+            color: #444;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .account-options {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .account-option {
+            flex: 1;
+            padding: 13px;
+            border: 2px solid #e5baba;
+            border-radius: 10px;
+            background: white;
+            color: #8a1e1e;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .account-option.active {
+            background: #eb2525;
+            border-color: #eb2525;
+            color: white;
+        }
+
+        .account-option:hover {
+            border-color: #eb2525;
+        }
+
+        /* FORM */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #444;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #e5baba;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #eb2525;
+            box-shadow: 0 0 0 3px rgba(235, 37, 37, 0.1);
+        }
+
+        /* BUTTON REGISTER */
+        .register-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 10px;
+            background: #eb2525;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .register-btn:hover {
+            background: #d81d1d;
+            transform: translateY(-2px);
+        }
+
+        /* DIVIDER */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #94a3b8;
+            font-size: 13px;
+            margin: 25px 0;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #e2e8f0;
+        }
+
+        /* LOGIN LINK */
+        .login {
+            display: block;
+            text-align: center;
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            background: white;
+            color: #d81d1d;
+            border: 2px solid #eb2525;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .login:hover {
+            background: #fff1f1;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #d81d1d;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 18px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            .container h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>SERLOK <span>PARANI.</span></h2>
+        <p>Teknisi & Komponen Terdekat</p>
+    </nav>
+
+    <main>
+        <div class="container">
+
+            <h1>Buat Akun</h1>
+
+            <p class="subtitle">
+                Bergabunglah dengan Serlok Parani
+                dan nikmati kemudahan layanan teknisi.
+            </p>
+
+            <form id="registerForm" action="../proses/add-client.php" method="POST">
+
+                <!-- PILIH JENIS AKUN -->
+                <label class="account-label">Daftar Sebagai</label>
+
+                <div class="account-options">
+
+                    <button type="button"
+                        class="account-option active"
+                        id="clientBtn"
+                        onclick="selectAccount('client')">
+                        Client
+                    </button>
+
+                    <button type="button"
+                        class="account-option"
+                        id="ownerBtn"
+                        onclick="selectAccount('owner')">
+                        Owner
+                    </button>
+
+                </div>
+
+                <input type="hidden" name="jenis_akun"
+                    id="jenisAkun" value="client">
+
+                <!-- NAMA -->
+                <div class="form-group">
+                    <label>Nama</label>
+                    <input type="text" name="nama"
+                        placeholder="Masukkan nama Anda" required>
+                </div>
+
+                <!-- NAMA BENGKEL (KHUSUS OWNER) -->
+                <div class="form-group" id="bengkelGroup" style="display: none;">
+                    <label>Nama Bengkel</label>
+                    <input type="text" name="nama_bengkel"
+                        id="namaBengkel"
+                        placeholder="Masukkan nama bengkel">
+                </div>
+
+                <!-- EMAIL -->
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email"
+                        placeholder="Masukkan email Anda" required>
+                </div>
+
+                <!-- PASSWORD -->
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password"
+                        placeholder="Buat password" required>
+                </div>
+
+                <button type="submit" class="register-btn">
+                    Daftar Sekarang
+                </button>
+
+            </form>
+
+            <div class="divider">Sudah punya akun?</div>
+
+            <a href="../common/login-page.html" class="back">
+                &larr; Kembali ke halaman utama
+            </a>
+
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 Serlok Parani. All Rights Reserved.
+    </footer>
+
+    <script>
+
+                
+        function selectAccount(type) {
+
+            const clientBtn = document.getElementById("clientBtn");
+            const ownerBtn = document.getElementById("ownerBtn");
+
+            const bengkelGroup = document.getElementById("bengkelGroup");
+            const namaBengkel = document.getElementById("namaBengkel");
+
+            const jenisAkun = document.getElementById("jenisAkun");
+            const registerForm = document.getElementById("registerForm");
+
+            if (type === "client") {
+
+                // Tampilan tombol
+                clientBtn.classList.add("active");
+                ownerBtn.classList.remove("active");
+
+                // Sembunyikan input nama bengkel
+                bengkelGroup.style.display = "none";
+                namaBengkel.required = false;
+                namaBengkel.value = "";
+
+                // Atur jenis akun dan action form
+                jenisAkun.value = "client";
+                registerForm.action = "../proses/add-client.php";
+
+            } else {
+
+                // Tampilan tombol
+                ownerBtn.classList.add("active");
+                clientBtn.classList.remove("active");
+
+                // Tampilkan input nama bengkel
+                bengkelGroup.style.display = "block";
+                namaBengkel.required = true;
+
+                // Atur jenis akun dan action form
+                jenisAkun.value = "owner";
+                registerForm.action = "../proses/add-owner.php";
+
+            }
+
+        }
+
+
+    </script>
+
+</body>
+</html>

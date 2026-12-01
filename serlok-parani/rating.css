@@ -1,0 +1,125 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    color: #222;
+    min-height: 100vh;
+}
+
+/* Navbar */
+.navbar {
+    background: #111;
+    color: white;
+    padding: 18px 7%;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.navbar span {
+    color: #ff2525;
+}
+
+/* Container */
+.rating-container {
+    width: 90%;
+    max-width: 480px;
+    margin: 70px auto;
+}
+
+/* Card */
+.rating-card {
+    background: white;
+    padding: 35px 28px;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+    text-align: center;
+}
+
+.rating-card h2 {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.rating-card p {
+    color: #777;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.rating-name {
+    font-size: 18px;
+    font-weight: bold;
+    color: #222;
+    margin: 18px 0 25px;
+}
+
+/* Star rating */
+.stars {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 25px 0;
+    direction: rtl;
+}
+
+.stars input {
+    display: none;
+}
+
+.stars label {
+    font-size: 42px;
+    color: #ddd;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.stars label:hover,
+.stars label:hover ~ label,
+.stars input:checked ~ label {
+    color: #ffc107;
+}
+
+/* Submit button */
+.rating-button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #ff2525;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.rating-button:hover {
+    background: #d81d1d;
+    transform: translateY(-2px);
+}
+
+.rating-button:active {
+    transform: scale(0.98);
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .rating-container {
+        margin: 40px auto;
+    }
+
+    .rating-card {
+        padding: 28px 20px;
+    }
+
+    .stars label {
+        font-size: 36px;
+    }
+}

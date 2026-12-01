@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serlok Parani - Teknisi & Komponen Terdekat</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #fffafa;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: #111111;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h2 {
+            font-size: 25px;
+        }
+
+        nav span {
+            color: #ff3030;
+        }
+
+        nav p {
+            font-size: 12px;
+            color: #cccccc;
+            margin-top: 4px;
+        }
+
+        .nav-button {
+            text-decoration: none;
+            color: white;
+            background: #eb2525;
+            padding: 11px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .nav-button:hover {
+            background: #c91c1c;
+        }
+
+        /* HERO SECTION */
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 70px 20px;
+        }
+
+        .hero {
+            width: 100%;
+            max-width: 850px;
+            text-align: center;
+        }
+
+        .tagline {
+            display: inline-block;
+            background: #ffe5e5;
+            color: #d81d1d;
+            padding: 9px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            color: #252525;
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: #eb2525;
+        }
+
+        .description {
+            max-width: 650px;
+            margin: auto;
+            color: #777777;
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        /* SERVICE INFO */
+        .services {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .service-item {
+            background: white;
+            border: 1px solid #f1dada;
+            border-radius: 12px;
+            padding: 20px 25px;
+            min-width: 190px;
+            color: #8a1e1e;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        .service-item p {
+            color: #888;
+            font-size: 12px;
+            font-weight: normal;
+            margin-top: 8px;
+        }
+
+        /* CTA BUTTON */
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: #eb2525;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #c91c1c;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #d81d1d;
+            border: 2px solid #eb2525;
+        }
+
+        .btn-secondary:hover {
+            background: #fff0f0;
+            transform: translateY(-2px);
+        }
+
+        .note {
+            color: #999;
+            font-size: 13px;
+            margin-top: 25px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #111111;
+            color: #aaaaaa;
+            text-align: center;
+            padding: 20px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                padding: 18px 5%;
+            }
+
+            nav h2 {
+                font-size: 20px;
+            }
+
+            .nav-button {
+                padding: 9px 15px;
+                font-size: 12px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .description {
+                font-size: 14px;
+            }
+
+            .service-item {
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div>
+            <h2>SERLOK <span>PARANI.</span></h2>
+            <p>Teknisi & Komponen Terdekat</p>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <main>
+        <section class="hero">
+
+            <div class="tagline">
+                SOLUSI KEBUTUHAN TEKNIS ANDA
+            </div>
+
+            <h1>
+                Butuh Teknisi?<br>
+                <span>Serlok Parani Solusinya!</span>
+            </h1>
+
+            <p class="description">
+                Tidak perlu repot mencari teknisi atau mendatangi
+                bengkel satu per satu. Serlok Parani membantu Anda
+                menemukan penyedia jasa service dan toko komponen
+                terdekat dengan lebih mudah dan praktis.
+                Temukan layanan yang Anda butuhkan dalam satu platform.
+            </p>
+
+            <!-- INFORMASI LAYANAN -->
+            <div class="services">
+
+                <div class="service-item">
+                    Jasa Service
+                    <p>Temukan teknisi sesuai kebutuhan</p>
+                </div>
+
+                <div class="service-item">
+                    Toko Komponen
+                    <p>Cari komponen dari toko terdekat</p>
+                </div>
+
+            </div>
+
+            <!-- TOMBOL AKSI -->
+            <div class="actions">
+
+                <a href="../serlok-parani/common/login-page.html" class="btn btn-primary">
+                    Mulai Sekarang
+                </a>
+
+            </div>
+
+            <p class="note">
+                Solusi praktis untuk kebutuhan service dan komponen Anda.
+            </p>
+
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        &copy; 2026 Serlok Parani. All Rights Reserved.
+    </footer>
+
+</body>
+</html>
